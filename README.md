@@ -1,0 +1,80 @@
+# 최명재 디지털 전자명함 (SLICE 스타일)
+
+스크린샷(`SLICE` 전자명함)과 거의 똑같이 만든 **모바일 웹 전자명함**입니다. 정적 HTML/CSS/JS 한 장(`index.html`)이라 GitHub Pages 등 정적 호스팅 어디에나 그대로 올릴 수 있습니다.
+
+## 폴더 구성
+
+```
+digital_card/
+├── index.html                  ← 명함 본체 (스타일 + 동작 + CONFIG 전부 포함)
+├── assets/
+│   ├── profile.jpg             ← 프로필 사진 (원본 프로필 이미지)
+│   ├── logo_box.jpg            ← SNUH 서울대학교병원 로고
+│   ├── PretendardVariable.woff2 ← 한글 웹폰트 (Pretendard)
+│   └── qrcode.min.js           ← QR코드 생성 라이브러리 (오프라인 동작)
+├── deploy.sh                   ← GitHub Pages 배포 스크립트
+└── README.md
+```
+
+## 주요 기능
+
+- 상단 프로필 사진 + 반투명(블러) 다크 오버레이 카드, SNUH 로고
+- 태그 칩: `응급구조사 팀장` · `NAEMT Faculty` · `+4`
+  - `+4` 클릭 → `NAEMT PHTLS Instructor`, `NAEMT TCCC Instructor`, `NAEMT TECC Instructor`, `AHA BLS` 가 부드럽게 펼쳐지고 `∧ 닫기` 버튼이 나타남
+  - `∧ 닫기` 클릭 → 다시 `+4`로 접힘
+- 휴대전화 `tel:` 연결, 이메일 `mailto:` 연결, 주소 클릭 시 네이버 지도 검색 열림
+- 인스타그램 · 페이스북 행 (아래 CONFIG에 URL만 넣으면 연결됨)
+- 하단 고정 `연락처 저장` 버튼 → `최명재.vcf` 다운로드 (이름·직함·소속·전화·이메일·주소·태그 포함)
+- 우측 상단 QR 버튼 → 내 명함 QR코드 모달 (현재 페이지 주소 기준, 링크 복사 포함)
+
+## 인스타그램 · 페이스북 주소 넣는 방법
+
+`index.html` 맨 아래 `<script>` 안의 맨 처음에 있는 **`CONFIG`** 객체만 고치면 됩니다.
+
+```js
+const CONFIG = {
+  /* 인스타그램 프로필 주소 — 예: 'https://www.instagram.com/myeongjaechoi' */
+  instagram: '',
+  /* 페이스북 프로필 주소 — 예: 'https://www.facebook.com/profile.php?id=...' */
+  facebook: '',
+  ...
+```
+
+- 위 두 줄의 따옴표 안에 각각 주소(URL)를 넣고 저장(push)하면 바로 반영됩니다.
+- 비워 두면 누를 때 `인스타그램 링크를 설정해 주세요` / `페이스북 링크를 설정해 주세요` 안내만 뜹니다.
+- 참고: 원래 SLICE 명함에 등록된 주소는 인스타그램 `https://www.instagram.com/myeongjaechoi`, 페이스북 `https://www.facebook.com/share/1C8eoooxGc/` 입니다. (주석으로만 남겨 두었으니 쓰실 주소로 직접 채워 주세요.)
+
+다른 항목(이름·직함·태그·전화·이메일·주소·지도 URL·QR에 담을 주소 `cardUrl`)도 같은 `CONFIG`에서 수정할 수 있습니다.
+
+## GitHub Pages 배포 (무료 공개 호스팅)
+
+> 사전 조건: GitHub에 **public** 저장소가 있어야 GitHub Pages가 무료로 공개됩니다.
+> 저장소 이름 예: `card` → 주소 `https://koreaemt21c-droid.github.io/card/`
+> (저장소 이름을 `koreaemt21c-droid.github.io`로 만들면 `https://koreaemt21c-droid.github.io/` 로 더 짧게 쓸 수 있습니다.)
+
+### 방법 A — 자동 (명령 한 번)
+
+```bash
+bash deploy.sh
+```
+
+`deploy.sh`가 하는 일:
+1. 이 폴더를 git 저장소로 만들고 `main` 브랜치에 커밋
+2. `koreaemt21c-droid/card` 저장소로 push (없으면 생성 시도)
+3. GitHub Pages 활성화 (`main` 브랜치 `/` 루트)
+4. 배포 상태 URL 출력
+
+### 방법 B — 저장소를 웹에서 먼저 만든 경우
+
+1. <https://github.com/new> 에서 저장소 이름 `card`, 공개(Public), README/라이선스 없이 빈 상태로 생성
+2. Pickle의 GitHub 연결이 "선택한 저장소만" 접근한다면, 연결 설정에서 새 저장소 `card`를 추가
+3. `bash deploy.sh` 실행 (또는 `git push -u origin main` 후 `gh api -X POST repos/koreaemt21c-droid/card/pages -f "source[branch]=main" -f "source[path]=/"`)
+
+### 방법 C — 네이버/다른 호스팅
+
+정적 파일뿐이라 아무 정적 호스팅에나 폴더째 올리면 됩니다. (예: Netlify Drop, Cloudflare Pages)
+
+## 기타
+
+- QR코드는 열려 있는 페이지 주소(`location.href`)로 자동 생성됩니다. 고정 주소를 쓰고 싶으면 `CONFIG.cardUrl`에 원하는 주소를 넣으세요.
+- 화면은 모바일 390px 기준으로 스크린샷 비율을 그대로 맞췄고, 데스크톱에서는 430px 폭의 가운데 정렬 카드로 보입니다.

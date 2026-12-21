@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171719">
+<title>최명재 | 디지털 명함</title>
+<meta name="description" content="최명재 · 서울대학교병원 응급의학과 · 1급 응급구조사(Paramedic)">
+<meta property="og:title" content="최명재 | 디지털 명함">
+<meta property="og:description" content="서울대학교병원 응급의학과 · 1급 응급구조사(Paramedic)">
+<meta property="og:type" content="profile">
+<meta property="og:image" content="assets/profile.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171719'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700'%3ECM%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{
+  font-family:'Pretendard';
+  src:url('assets/PretendardVariable.woff2') format('woff2-variations');
+  font-weight:45 920;
+  font-style:normal;
+  font-display:swap;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#0b0b0c;color:#fff}
+body{
+  font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  word-break:keep-all;
+}
+button{font-family:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.app{
+  position:relative;
+  max-width:430px;
+  margin:0 auto;
+  min-height:100vh;
+  background:#171719;
+  overflow:hidden;
+}
+
+/* ---------- 상단 닫기 / QR 바 ---------- */
+.topbar{
+  position:fixed;top:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px 0 6px;
+  z-index:40;
+  background:#fff;
+  transition:background .25s ease;
+}
+.topbar.scrolled{background:transparent}
+.topbar.scrolled .icon-btn{color:#111}
+.icon-btn{
+  width:40px;height:40px;border:0;background:transparent;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#111;cursor:pointer;padding:0;
+}
+.icon-btn svg{display:block}
+.icon-btn.qr svg{width:21px;height:21px}
+
+/* ---------- 상단 프로필 사진 + 오버레이 카드 ---------- */
+main{padding-top:64px}
+.hero{
+  position:relative;
+  width:100%;
+  aspect-ratio:692 / 968;
+  background:#c9ccd1 url('assets/profile.jpg') center center / cover no-repeat;
+  display:flex;
+  align-items:flex-end;
+  padding:0 15px 18px;
+}
+.card{
+  position:relative;z-index:1;
+  width:100%;
+  border-radius:10px;
+  padding:21px 16px 15px;
+  background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.58) 100%);
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  color:#fff;
+}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.name{margin:0;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.3px;color:#fff}
+.role{margin:11px 0 0;font-size:13.5px;line-height:1.5;font-weight:400;letter-spacing:-.2px;color:#fff}
+.org{margin:2px 0 0;font-size:13.5px;line-height:1.5;font-weight:400;letter-spacing:-.2px;color:#fff}
+.logo{display:block;height:34px;width:auto;margin-top:-5px;flex:0 0 auto;border-radius:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:27px;padding:0 12px;border-radius:6px;border:0;
+  background:rgba(255,255,255,.17);
+  color:#fff;font-size:11.5px;font-weight:500;letter-spacing:-.2px;
+  line-height:1;white-space:nowrap;
+}
+button.chip{cursor:pointer;transition:background .15s ease}
+button.chip:active{background:rgba(255,255,255,.28)}
+.chip.extra{display:none}
+.card.open .chip.extra{display:inline-flex;animation:chipIn .28s ease both}
+.card.open .chip-toggle{display:none}
+@keyframes chipIn{from{opacity:0;transform:translateY(-4px) scale(.96)}to{opacity:1;transform:none}}
+.chip.chip-close{gap:3px;padding:0 12px 0 11px}
+.card.open .chip.chip-aha{min-width:124px}
+.chip.chip-close svg{width:11px;height:11px;display:block}
+
+/* ---------- 다크 정보 리스트 ---------- */
+.info{background:#171719}
+.row{
+  display:flex;align-items:center;
+  min-height:51px;padding:10px 16px;
+  width:100%;border:0;background:transparent;text-align:left;
+  cursor:pointer;
+}
+.row .label{flex:0 0 auto;color:#dadadd;font-size:12px;font-weight:400;letter-spacing:-.1px;line-height:1.4}
+.row .value{
+  margin-left:auto;text-align:right;color:#fff;
+  font-size:13.5px;font-weight:400;line-height:19.5px;letter-spacing:-.1px;
+  max-width:270px;
+}
+.row .chev{flex:0 0 auto;width:8px;height:14px;margin-left:8px;color:#d2d2d5}
+.row:active{background:rgba(255,255,255,.04)}
+#rowAddr{min-height:67px;padding:14px 16px}
+.band{height:6px;background:#010103}
+.thin{height:1px;background:#010103;margin:0 15px}
+.row.sns{min-height:54px;padding:0 16px 0 18px;gap:11px}
+.row.sns .snsc-icon{width:17px;height:17px;flex:0 0 auto;display:block}
+.row.sns .sns-label{font-size:15px;font-weight:700;letter-spacing:-.2px;color:#fff;line-height:1.2}
+.row.sns .chev{margin-left:auto;width:8px;height:14px}
+.spacer{height:226px;background:#171719}
+
+/* ---------- 하단 고정 연락처 저장 ---------- */
+.bottombar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:430px;z-index:30;
+  padding:22px 15px calc(14px + env(safe-area-inset-bottom, 0px));
+  background:linear-gradient(180deg,rgba(23,23,25,0) 0px,#fff 22px);
+  pointer-events:none;
+}
+.save-btn{
+  pointer-events:auto;display:block;width:100%;height:54px;border:0;border-radius:6px;
+  background:#08080a;color:#fff;font-size:15px;font-weight:700;letter-spacing:-.2px;
+  cursor:pointer;transition:transform .12s ease,background .12s ease;
+}
+.save-btn:active{transform:scale(.985);background:#1a1a1d}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:108px;transform:translate(-50%,10px);
+  padding:10px 16px;border-radius:20px;background:rgba(30,30,34,.95);
+  color:#fff;font-size:13px;font-weight:500;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:70;
+  box-shadow:0 4px 18px rgba(0,0,0,.35);max-width:86%;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- QR 모달 ---------- */
+.modal{
+  position:fixed;inset:0;z-index:80;display:none;
+  align-items:center;justify-content:center;padding:24px;
+  background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.modal.open{display:flex}
+.modal-box{
+  width:100%;max-width:320px;background:#fff;color:#111;border-radius:16px;padding:22px 20px 18px;
+  text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.4);
+}
+.modal-title{margin:0 0 4px;font-size:17px;font-weight:700;color:#111;letter-spacing:-.2px}
+.modal-sub{margin:0 0 14px;font-size:12.5px;color:#777}
+.qr-wrap{display:flex;justify-content:center;margin-bottom:12px}
+.qr-wrap canvas,.qr-wrap img{width:200px;height:200px;display:block}
+.qr-url{font-size:12px;color:#555;word-break:break-all;margin:0 0 14px;line-height:1.45}
+.modal-actions{display:flex;gap:8px}
+.modal-actions button{
+  flex:1;height:42px;border-radius:8px;border:0;font-size:13.5px;font-weight:600;cursor:pointer;
+}
+.btn-copy{background:#f1f1f4;color:#111}
+.btn-close{background:#111;color:#fff}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 상단: 닫기(X) / QR -->
+  <header class="topbar" id="topbar">
+    <button class="icon-btn close" id="btnClose" aria-label="닫기">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <button class="icon-btn qr" id="btnQr" aria-label="QR 코드 보기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- 프로필 사진 + 반투명 카드 -->
+    <section class="hero" id="hero">
+      <div class="card" id="card">
+        <div class="card-head">
+          <div class="who">
+            <h1 class="name" id="txtName">최명재</h1>
+            <p class="role" id="txtRole">응급의학과 | 1급 응급구조사(Paramedic)</p>
+            <p class="org" id="txtOrg">서울대학교병원</p>
+          </div>
+          <img class="logo" id="imgLogo" src="assets/logo_box.jpg" alt="SNUH 서울대학교병원">
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </section>
+
+    <!-- 정보 리스트 -->
+    <section class="info">
+      <a class="row" id="rowPhone" href="#">
+        <span class="label">휴대전화</span>
+        <span class="value" id="txtPhone">01043227746</span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1L6.5 7l-5 6"/></svg>
+      </a>
+      <a class="row" id="rowEmail" href="#">
+        <span class="label">이메일</span>
+        <span class="value" id="txtEmail">koreaemt@snuh.org</span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1L6.5 7l-5 6"/></svg>
+      </a>
+      <a class="row" id="rowAddr" href="#" target="_blank" rel="noopener">
+        <span class="label">주소</span>
+        <span class="value" id="txtAddr">서울 종로구 대학로 101 (연건동, 서울대학교병원) 권역응급의료센터</span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1L6.5 7l-5 6"/></svg>
+      </a>
+      <div class="band"></div>
+
+      <button class="row sns" id="rowInsta" type="button">
+        <svg class="snsc-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <radialGradient id="igGrad" cx="30%" cy="107%" r="150%">
+              <stop offset="0%" stop-color="#ffd776"/>
+              <stop offset="25%" stop-color="#fda65b"/>
+              <stop offset="50%" stop-color="#e54d7c"/>
+              <stop offset="75%" stop-color="#c23ba6"/>
+              <stop offset="100%" stop-color="#7b3fd0"/>
+            </radialGradient>
+          </defs>
+          <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#igGrad)"/>
+          <rect x="11.5" y="11.5" width="25" height="25" rx="7.5" fill="none" stroke="#fff" stroke-width="3.1"/>
+          <circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" stroke-width="3.1"/>
+          <circle cx="32.4" cy="15.6" r="1.9" fill="#fff"/>
+        </svg>
+        <span class="sns-label">인스타그램</span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1L6.5 7l-5 6"/></svg>
+      </button>
+      <div class="thin"></div>
+      <button class="row sns" id="rowFb" type="button">
+        <svg class="snsc-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" fill="#1877f2"/>
+          <path d="M26.4 40V26.6h4.5l.7-5.2h-5.2v-3.3c0-1.5.4-2.5 2.6-2.5h2.8V11c-.5-.1-2.2-.2-4.1-.2-4 0-6.8 2.5-6.8 7v4.6h-4.5v5.2h4.5V40h5.5z" fill="#fff"/>
+        </svg>
+        <span class="sns-label">페이스북</span>
+        <svg class="chev" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1L6.5 7l-5 6"/></svg>
+      </button>
+      <div class="band"></div>
+    </section>
+    <div class="spacer"></div>
+  </main>
+
+  <!-- 하단 고정 버튼 -->
+  <div class="bottombar">
+    <button class="save-btn" id="btnSave" type="button">연락처 저장</button>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- QR 모달 -->
+  <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-label="명함 QR 코드">
+    <div class="modal-box">
+      <h2 class="modal-title">내 명함 QR 코드</h2>
+      <p class="modal-sub">카메라로 스캔하면 명함이 열립니다</p>
+      <div class="qr-wrap" id="qrWrap"></div>
+      <p class="qr-url" id="qrUrl"></p>
+      <div class="modal-actions">
+        <button class="btn-copy" id="btnCopy" type="button">링크 복사</button>
+        <button class="btn-close" id="btnModalClose" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/qrcode.min.js"></script>
+<script>
+/* ==================================================================
+   명함 데이터 설정 (CONFIG)
+   - 아래 값만 수정해서 저장(push)하면 명함에 바로 반영됩니다.
+   - 특히 인스타그램 / 페이스북은 주소(URL)만 넣어 주세요.
+     비워 두면 누를 때 "링크를 설정해 주세요" 안내만 뜹니다.
+   ================================================================== */
+const CONFIG = {
+  /* 인스타그램 프로필 주소 — 예: 'https://www.instagram.com/myeongjaechoi' */
+  instagram: '',
+  /* 페이스북 프로필 주소 — 예: 'https://www.facebook.com/profile.php?id=...' */
+  facebook: '',
+
+  /* 명함 QR에 담을 주소. 비워 두면 현재 페이지 주소(location.href)가 사용됩니다. */
+  cardUrl: '',
+
+  name: '최명재',
+  role: '응급의학과 | 1급 응급구조사(Paramedic)',
+  org: '서울대학교병원',
+  /* 기본으로 보이는 태그 2개 + "+4"를 눌렀을 때 펼쳐지는 태그 4개 */
+  tags: ['응급구조사 팀장', 'NAEMT Faculty'],
+  moreTags: ['NAEMT PHTLS Instructor', 'NAEMT TCCC Instructor', 'NAEMT TECC Instructor', 'AHA BLS'],
+
+  phone: '01043227746',
+  email: 'koreaemt@snuh.org',
+  address: '서울 종로구 대학로 101 (연건동, 서울대학교병원) 권역응급의료센터',
+  /* 주소를 눌렀을 때 열 지도 (네이버 지도 검색) */
+  mapUrl: 'https://map.naver.com/v5/search/' + encodeURIComponent('서울 종로구 대학로 101 (연건동, 서울대학교병원) 권역응급의료센터'),
+};
+/* ================================================================ */
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+
+  /* ---------- 데이터 반영 ---------- */
+  $('txtName').textContent = CONFIG.name;
+  $('txtRole').textContent = CONFIG.role;
+  $('txtOrg').textContent = CONFIG.org;
+  $('txtPhone').textContent = CONFIG.phone;
+  $('txtEmail').textContent = CONFIG.email;
+  $('txtAddr').textContent = CONFIG.address;
+  $('rowPhone').href = 'tel:' + CONFIG.phone.replace(/[^0-9+]/g, '');
+  $('rowEmail').href = 'mailto:' + CONFIG.email;
+  $('rowAddr').href = CONFIG.mapUrl;
+
+  /* ---------- 태그 칩 (+4 펼치기 / 닫기) ---------- */
+  const chips = $('chips');
+  const card = $('card');
+  CONFIG.tags.forEach((t) => {
+    const s = document.createElement('span');
+    s.className = 'chip';
+    s.textContent = t;
+    chips.appendChild(s);
+  });
+  if (CONFIG.moreTags.length) {
+    const more = document.createElement('button');
+    more.className = 'chip chip-toggle';
+    more.type = 'button';
+    more.id = 'chipMore';
+    more.textContent = '+' + CONFIG.moreTags.length;
+    more.setAttribute('aria-label', '태그 더 보기');
+    chips.appendChild(more);
+
+    CONFIG.moreTags.forEach((t) => {
+      const s = document.createElement('span');
+      s.className = 'chip extra' + (t === 'AHA BLS' ? ' chip-aha' : '');
+      s.textContent = t;
+      chips.appendChild(s);
+    });
+    const close = document.createElement('button');
+    close.className = 'chip chip-close extra';
+    close.type = 'button';
+    close.id = 'chipClose';
+    close.innerHTML = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l4-4 4 4"/></svg><span>닫기</span>';
+    close.setAttribute('aria-label', '태그 접기');
+    chips.appendChild(close);
+
+    const open = () => { card.classList.add('open'); more.setAttribute('aria-expanded', 'true'); };
+    const shut = () => { card.classList.remove('open'); more.setAttribute('aria-expanded', 'false'); };
+    more.addEventListener('click', open);
+    close.addEventListener('click', shut);
+  }
+
+  /* ---------- 스크롤 시 상단 바 투명 처리 ---------- */
+  const topbar = $('topbar');
+  const onScroll = () => {
+    if (window.scrollY > 8) topbar.classList.add('scrolled');
+    else topbar.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- 닫기(X) ---------- */
+  $('btnClose').addEventListener('click', () => {
+    if (window.history.length > 1) window.history.back();
+    else window.close();
+  });
+
+  /* ---------- 토스트 ---------- */
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  /* ---------- 인스타그램 / 페이스북 ---------- */
+  function openLink(url, label) {
+    if (!url) { toast(label + ' 링크를 설정해 주세요'); return; }
+    window.open(url, '_blank', 'noopener');
+  }
+  $('rowInsta').addEventListener('click', () => openLink(CONFIG.instagram, '인스타그램'));
+  $('rowFb').addEventListener('click', () => openLink(CONFIG.facebook, '페이스북'));
+
+  /* ---------- 연락처 저장 (vCard .vcf 즉시 다운로드) ---------- */
+  function vcardEscape(s) {
+    return String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+  }
+  function buildVcard() {
+    const tel = CONFIG.phone.replace(/[^0-9+]/g, '');
+    let telIntl = tel;
+    if (tel.startsWith('010') && tel.length === 11) telIntl = '+82-10-' + tel.slice(3, 7) + '-' + tel.slice(7);
+    else if (tel.startsWith('0')) telIntl = '+82-' + tel.slice(1);
+    const note = CONFIG.tags.concat(CONFIG.moreTags).join(' / ');
+    const lines = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N;CHARSET=UTF-8:' + vcardEscape(CONFIG.name) + ';;;;',
+      'FN;CHARSET=UTF-8:' + vcardEscape(CONFIG.name),
+      'ORG;CHARSET=UTF-8:' + vcardEscape(CONFIG.org) + ';응급의학과',
+      'TITLE;CHARSET=UTF-8:' + vcardEscape(CONFIG.tags[0] || ''),
+      'TEL;TYPE=CELL:' + telIntl,
+      'EMAIL;TYPE=INTERNET:' + CONFIG.email,
+      'ADR;TYPE=WORK;CHARSET=UTF-8:;;' + vcardEscape(CONFIG.address) + ';;;;',
+      'NOTE;CHARSET=UTF-8:' + vcardEscape(note),
+      'END:VCARD'
+    ];
+    return lines.join('\r\n') + '\r\n';
+  }
+  $('btnSave').addEventListener('click', () => {
+    try {
+      const blob = new Blob(['\ufeff', buildVcard()], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = CONFIG.name + '.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      toast('연락처 파일을 저장했습니다');
+    } catch (e) {
+      toast('연락처 저장을 열 수 없습니다');
+    }
+  });
+
+  /* ---------- QR 코드 ---------- */
+  function cardUrl() {
+    if (CONFIG.cardUrl) return CONFIG.cardUrl;
+    return location.href.split('#')[0];
+  }
+  function drawQr() {
+    const wrap = $('qrWrap');
+    wrap.innerHTML = '';
+    const url = cardUrl();
+    $('qrUrl').textContent = url;
+    try {
+      const qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      wrap.innerHTML = qr.createSvgTag({ cellSize: 6, margin: 24, scalable: true });
+    } catch (e) {
+      /* library missing: show text only */
+    }
+  }
+  $('btnQr').addEventListener('click', () => { drawQr(); $('qrModal').classList.add('open'); });
+  $('btnModalClose').addEventListener('click', () => $('qrModal').classList.remove('open'));
+  $('qrModal').addEventListener('click', (e) => { if (e.target === $('qrModal')) $('qrModal').classList.remove('open'); });
+  $('btnCopy').addEventListener('click', async () => {
+    const url = cardUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('링크를 복사했습니다');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('링크를 복사했습니다'); } catch (err) { toast('복사가 되지 않았습니다'); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
