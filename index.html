@@ -190,6 +190,105 @@ button.chip:active{background:rgba(255,255,255,.28)}
   .topbar{padding-top:env(safe-area-inset-top,0px);height:calc(64px + env(safe-area-inset-top,0px))}
   main{padding-top:calc(64px + env(safe-area-inset-top,0px))}
 }
+
+/* ================= 내 명함첩 (기기 로컬 전용 · 비공개) ================= */
+.wallet{display:none;min-height:100vh;background:#171719;color:#fff;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+.wallet-on.tab-wallet .wallet{display:block}
+.wallet-on.tab-wallet .topbar,
+.wallet-on.tab-wallet main,
+.wallet-on.tab-wallet .bottombar{display:none}
+.wallet-on .bottombar{bottom:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:14px}
+.wallet-on.tab-card .spacer{height:272px}
+
+.tabbar{display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:55;background:#fff;border-top:1px solid #e7e7ea;padding-bottom:env(safe-area-inset-bottom,0px)}
+.wallet-on .tabbar{display:flex}
+.tab{flex:1;height:56px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8d8d94;font-size:11px;font-weight:600;letter-spacing:-.1px;cursor:pointer;padding:0}
+.tab svg{width:21px;height:21px;display:block}
+.tab.active{color:#111}
+
+.w-head{position:sticky;top:0;z-index:20;background:rgba(23,23,25,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:calc(16px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid #26262b}
+.w-head-top{display:flex;align-items:baseline;gap:8px}
+.w-title{margin:0;font-size:21px;font-weight:800;letter-spacing:-.4px}
+.w-count{font-size:12px;color:#8b8b93}
+.w-search{margin-top:12px;display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;border-radius:10px;background:#232327;border:1px solid #303036}
+.w-search svg{width:16px;height:16px;color:#8b8b93;flex:0 0 auto}
+.w-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:14px;font-family:inherit}
+.w-search input::placeholder{color:#77777f}
+.w-search input::-webkit-search-cancel-button{filter:invert(1);opacity:.6}
+.w-tools{display:flex;gap:6px;margin-top:10px}
+.w-add{flex:1;height:40px;border:0;border-radius:9px;background:#fff;color:#111;font-size:13.5px;font-weight:700;letter-spacing:-.2px;cursor:pointer;font-family:inherit}
+.w-tool{height:40px;padding:0 11px;border-radius:9px;border:1px solid #34343b;background:#202024;color:#cfcfd6;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
+.w-add:active{background:#e7e7eb}
+.w-tool:active{background:#2b2b31}
+.w-list{padding:10px 12px 0}
+.w-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px;margin-bottom:8px;border:1px solid #29292e;border-radius:12px;background:#1f1f23;text-align:left;cursor:pointer;color:#fff;font-family:inherit}
+.w-item:active{background:#26262b}
+.w-thumb,.w-thumb-ph{width:62px;height:62px;flex:0 0 auto;border-radius:8px;background:#2c2c32}
+.w-thumb{display:block;object-fit:cover}
+.w-thumb-ph{display:flex;align-items:center;justify-content:center;color:#6c6c75;font-size:11px}
+.w-meta{flex:1;min-width:0;display:block}
+.w-name{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-sub{display:block;margin-top:3px;font-size:12.5px;color:#a9a9b1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-phone{display:block;margin-top:4px;font-size:12px;color:#7f7f88}
+.w-chev{width:8px;height:14px;flex:0 0 auto;color:#696971}
+.w-empty{padding:60px 24px 20px;text-align:center;color:#8b8b93}
+.w-empty svg{width:46px;height:46px;color:#4a4a53;margin-bottom:14px}
+.w-empty-t{margin:0;font-size:15px;font-weight:700;color:#cfcfd6}
+.w-empty-s{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:#7e7e87}
+.w-noresult{padding:48px 20px;text-align:center;font-size:13px;color:#85858d}
+
+/* 상세·수정 전체 화면 시트 */
+.sheet{display:none;position:fixed;inset:0;z-index:60;background:#171719;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheet.open{display:block}
+.sheet-inner{max-width:430px;margin:0 auto;min-height:100%;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.s-head{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top,0px)) 8px 10px;background:rgba(23,23,25,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #26262b}
+.s-title{flex:1;text-align:center;font-size:15.5px;font-weight:700;letter-spacing:-.2px}
+.s-actions{display:flex;gap:2px}
+.s-btn{height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#e8e8ec;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;font-family:inherit}
+.s-btn svg{width:19px;height:19px;display:block}
+.s-btn.primary{background:#fff;color:#111;padding:0 14px;font-weight:700}
+.s-btn.danger{color:#ff8585}
+.s-btn:disabled{opacity:.4}
+
+.d-photo{display:none;background:#08080a;align-items:center;justify-content:center}
+.d-photo img{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain}
+.d-head{padding:16px 16px 0}
+.d-name{margin:0;font-size:22px;font-weight:800;letter-spacing:-.4px}
+.d-sub{margin:5px 0 0;font-size:13.5px;line-height:1.45;color:#b1b1b9}
+.d-actions{display:flex;gap:8px;padding:16px 16px 0}
+.d-act{flex:1;height:56px;border:0;border-radius:10px;background:#242429;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
+.d-act svg{width:19px;height:19px}
+.d-act:active{background:#2f2f35}
+.d-act.disabled{opacity:.32;pointer-events:none}
+.d-info{margin:16px 0 0;padding:0 16px}
+.d-row{display:flex;gap:12px;padding:12px 0;border-top:1px solid #26262b;font-size:13.5px;line-height:1.5}
+.d-row dt{flex:0 0 72px;margin:0;color:#86868e}
+.d-row dd{flex:1;min-width:0;margin:0;color:#fff;white-space:pre-wrap;word-break:break-word}
+.d-link{color:#9dbcf0;text-decoration:none}
+
+.f-body{padding:14px 16px 0}
+.f-photo{border:1px dashed #3a3a42;border-radius:12px;background:#1d1d21;padding:12px}
+.f-photo img{display:block;width:100%;max-height:44vh;object-fit:contain;border-radius:8px;background:#08080a;margin-bottom:10px}
+.f-photo-empty{padding:16px 4px 14px;text-align:center;font-size:12.5px;line-height:1.5;color:#8e8e96}
+.f-photo-btns{display:flex;gap:8px}
+.f-btn{flex:1;height:42px;border:1px solid #35353c;border-radius:9px;background:#29292f;color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.f-btn.accent{background:#3d68b2;border-color:#3d68b2}
+.f-btn:disabled{opacity:.5}
+.f-ocr{margin-top:10px;padding:10px 12px;border-radius:9px;background:#1f2635;font-size:12.5px;line-height:1.45;color:#cfd8ea;display:none}
+.f-ocr.show{display:block}
+.f-ocr-bar{height:4px;border-radius:2px;background:#2d3750;overflow:hidden;margin-bottom:7px}
+.f-ocr-bar span{display:block;height:100%;width:0;background:#7fa6e0;transition:width .2s ease}
+.f-ocr.err{background:#2b1d1d;color:#ffb3b3}
+.f-ocr.err .f-ocr-bar{display:none}
+.f-grid{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.f-field{display:flex;flex-direction:column;gap:5px}
+.f-field span{font-size:12px;color:#9a9aa2;padding-left:2px}
+.f-field input,.f-field textarea{width:100%;border:1px solid #303036;border-radius:9px;background:#202024;color:#fff;font-size:14.5px;font-family:inherit;padding:11px 12px;outline:none}
+.f-field textarea{min-height:76px;resize:vertical;line-height:1.5}
+.f-field input:focus,.f-field textarea:focus{border-color:#6b8fce}
+.f-raw{margin-top:12px}
+.f-raw summary{padding:4px 2px;font-size:12px;color:#8b8b93;cursor:pointer}
+.f-raw pre{margin:8px 0 0;padding:10px 12px;border-radius:9px;background:#202024;color:#b9b9c1;font-size:11.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;font-family:inherit}
 </style>
 </head>
 <body>
@@ -298,6 +397,130 @@ button.chip:active{background:rgba(255,255,255,.28)}
       </div>
     </div>
   </div>
+
+  <!-- ================= 내 명함첩 (기기 로컬 전용 · standalone / ?wallet=1 / #wallet 에서만 표시) ================= -->
+  <section class="wallet" id="walletView" aria-label="내 명함첩">
+    <header class="w-head">
+      <div class="w-head-top">
+        <h2 class="w-title">내 명함첩</h2>
+        <span class="w-count" id="walletCount"></span>
+      </div>
+      <div class="w-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="walletSearch" type="search" placeholder="이름 · 소속 · 전화 · 메모 검색" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="w-tools">
+        <button class="w-add" id="btnAddCard" type="button">＋ 명함 추가</button>
+        <button class="w-tool" id="btnExportJson" type="button">JSON 백업</button>
+        <button class="w-tool" id="btnImportJson" type="button">복원</button>
+        <button class="w-tool" id="btnExportCsv" type="button">CSV</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+    <div class="w-list" id="walletList"></div>
+    <div class="w-empty" id="walletEmpty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.5-1.2 1.5-1.8 2.7-1.8s2.2.6 2.7 1.8M14 10h4.5M14 13.5h3"/></svg>
+      <p class="w-empty-t">아직 저장한 명함이 없습니다</p>
+      <p class="w-empty-s">명함을 촬영하면 글자를 읽어<br>연락처를 자동으로 정리해 드립니다.<br>모든 내용은 이 기기에만 저장됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 명함 상세 -->
+  <section class="sheet" id="detailView" aria-label="명함 상세">
+    <div class="sheet-inner">
+      <header class="s-head">
+        <button class="s-btn" id="btnDetailBack" type="button" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="s-title">명함 상세</span>
+        <div class="s-actions">
+          <button class="s-btn" id="btnDetailEdit" type="button">수정</button>
+          <button class="s-btn danger" id="btnDetailDelete" type="button">삭제</button>
+        </div>
+      </header>
+      <div class="d-photo" id="detailPhotoWrap"><img id="detailPhoto" alt="명함 사진"></div>
+      <div class="d-head">
+        <h3 class="d-name" id="detailName"></h3>
+        <p class="d-sub" id="detailSub"></p>
+      </div>
+      <div class="d-actions">
+        <a class="d-act" id="actCall" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4-2.2 1.5a12 12 0 006.2 6.2L16 13.5 20 15v4a2 2 0 01-2.2 2A16.5 16.5 0 013 6.2 2 2 0 015 4z"/></svg>
+          <span>전화</span>
+        </a>
+        <a class="d-act" id="actSms" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16a1.5 1.5 0 011.5 1.5v9a1.5 1.5 0 01-1.5 1.5H10l-5 3.5v-3.5H4A1.5 1.5 0 012.5 16V7A1.5 1.5 0 014 5.5z"/></svg>
+          <span>문자</span>
+        </a>
+        <a class="d-act" id="actMail" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+          <span>이메일</span>
+        </a>
+        <button class="d-act" id="actVcf" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 20h14"/></svg>
+          <span>연락처 저장</span>
+        </button>
+      </div>
+      <dl class="d-info" id="detailInfo"></dl>
+    </div>
+  </section>
+
+  <!-- 명함 추가/수정 폼 -->
+  <section class="sheet" id="formView" aria-label="명함 추가·수정">
+    <div class="sheet-inner">
+      <header class="s-head">
+        <button class="s-btn" id="btnFormBack" type="button" aria-label="뒤로">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="s-title" id="formTitle">명함 추가</span>
+        <button class="s-btn primary" id="btnFormSave" type="button">저장</button>
+      </header>
+      <div class="f-body">
+        <div class="f-photo">
+          <img id="formPhoto" alt="명함 사진 미리보기" hidden>
+          <div class="f-photo-empty" id="formPhotoEmpty">명함 앞면을 촬영하거나<br>갤러리에서 사진을 선택하세요</div>
+          <div class="f-photo-btns">
+            <button class="f-btn" id="btnTakePhoto" type="button">촬영</button>
+            <button class="f-btn" id="btnPickPhoto" type="button">갤러리</button>
+            <button class="f-btn accent" id="btnOcr" type="button">글자 인식</button>
+          </div>
+          <input id="photoCamera" type="file" accept="image/*" capture="environment" hidden>
+          <input id="photoGallery" type="file" accept="image/*" hidden>
+        </div>
+        <div class="f-ocr" id="ocrStatus">
+          <div class="f-ocr-bar"><span id="ocrBarFill"></span></div>
+          <p id="ocrText" style="margin:0"></p>
+        </div>
+        <div class="f-grid">
+          <label class="f-field"><span>이름</span><input id="fName" type="text" autocomplete="off" placeholder="홍길동"></label>
+          <label class="f-field"><span>소속 / 회사</span><input id="fOrg" type="text" autocomplete="off"></label>
+          <label class="f-field"><span>직책</span><input id="fTitle" type="text" autocomplete="off"></label>
+          <label class="f-field"><span>휴대전화</span><input id="fMobile" type="tel" autocomplete="off" inputmode="tel"></label>
+          <label class="f-field"><span>유선전화</span><input id="fPhone" type="tel" autocomplete="off" inputmode="tel"></label>
+          <label class="f-field"><span>이메일</span><input id="fEmail" type="email" autocomplete="off" inputmode="email"></label>
+          <label class="f-field"><span>주소</span><input id="fAddress" type="text" autocomplete="off"></label>
+          <label class="f-field"><span>웹사이트</span><input id="fWebsite" type="url" autocomplete="off" inputmode="url"></label>
+          <label class="f-field"><span>메모</span><textarea id="fMemo" placeholder="만난 곳, 대화 내용 등"></textarea></label>
+        </div>
+        <details class="f-raw" id="formRawWrap" hidden>
+          <summary>인식된 원문 보기</summary>
+          <pre id="formRawText"></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단 탭 (standalone / ?wallet=1 / #wallet 에서만 표시 · 공개 방문자에게는 보이지 않음) -->
+  <nav class="tabbar" id="tabbar" aria-label="명함첩 탭">
+    <button class="tab active" data-tab="card" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 15.5c.5-1.2 1.5-1.8 2.7-1.8s2.2.6 2.7 1.8M14 10h4.5M14 13.5h3"/></svg>
+      <span>내 명함</span>
+    </button>
+    <button class="tab" data-tab="wallet" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h5M7 16.5h3"/></svg>
+      <span>명함첩</span>
+    </button>
+  </nav>
 </div>
 
 <script src="assets/qrcode.min.js"></script>
@@ -460,9 +683,16 @@ const CONFIG = {
   });
 
   /* ---------- QR 코드 ---------- */
+  /* 공유용 주소는 항상 공개 명함 주소만 사용한다 (?wallet=1 같은 비공개 파라미터·해시 제외) */
   function cardUrl() {
     if (CONFIG.cardUrl) return CONFIG.cardUrl;
-    return location.href.split('#')[0];
+    try {
+      const u = new URL('./', location.href);
+      if (!u.pathname.endsWith('/')) u.pathname += '/';
+      return u.href;
+    } catch (e) {
+      return location.href.split('#')[0].split('?')[0];
+    }
   }
   function drawQr() {
     const wrap = $('qrWrap');
@@ -519,6 +749,695 @@ const CONFIG = {
     deferredPrompt = null;
     btnInstall.hidden = true;
     toast('홈 화면에 추가되었습니다');
+  });
+
+  /* ==================================================================
+     내 명함첩 (기기 로컬 전용 · 비공개)
+     - standalone 앱 모드나 ?wallet=1 / #wallet 으로 열었을 때만 표시
+     - 저장·조회·수정·검색·내보내기 모두 기기 안에서만 처리 (외부 전송 없음)
+     - OCR 모델(Tesseract.js)만 글자 인식 버튼을 눌렀을 때 CDN에서 내려받음
+     ================================================================== */
+  const WALLET_DB = 'myeongjae-card-wallet';
+  const WALLET_STORE = 'cards';
+  let walletDbPromise = null;
+  let walletCards = [];
+  let detailCardId = null;
+  let formState = null;
+  let tessPromise = null;
+  let ocrWorker = null;
+  let ocrBusy = false;
+  const TESS_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  const TESS_LANG_PATH = 'https://tessdata.projectnaptha.com/4.0.0_fast';
+  const CARD_FIELDS = { name: 'fName', org: 'fOrg', title: 'fTitle', mobile: 'fMobile', phone: 'fPhone', email: 'fEmail', address: 'fAddress', website: 'fWebsite', memo: 'fMemo' };
+
+  /* ---------- 로컬 IndexedDB ---------- */
+  function openWalletDb() {
+    if (walletDbPromise) return walletDbPromise;
+    walletDbPromise = new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) { reject(new Error('no-indexeddb')); return; }
+      const req = indexedDB.open(WALLET_DB, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(WALLET_STORE)) db.createObjectStore(WALLET_STORE, { keyPath: 'id' });
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('idb-open'));
+    });
+    walletDbPromise.catch(() => { walletDbPromise = null; });
+    return walletDbPromise;
+  }
+  function walletStore(mode, fn) {
+    return openWalletDb().then((db) => new Promise((resolve, reject) => {
+      const tx = db.transaction(WALLET_STORE, mode);
+      const req = fn(tx.objectStore(WALLET_STORE));
+      let result;
+      req.onsuccess = () => { result = req.result; };
+      req.onerror = () => reject(req.error || new Error('idb-req'));
+      tx.oncomplete = () => resolve(result);
+      tx.onerror = () => reject(tx.error || new Error('idb-tx'));
+      tx.onabort = () => reject(tx.error || new Error('idb-abort'));
+    }));
+  }
+  const dbGetAllCards = () => walletStore('readonly', (s) => s.getAll());
+  const dbPutCard = (c) => walletStore('readwrite', (s) => s.put(c));
+  const dbDeleteCard = (id) => walletStore('readwrite', (s) => s.delete(id));
+
+  function newCardId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function dateStamp(d) { const t = d || new Date(); return t.getFullYear() + pad2(t.getMonth() + 1) + pad2(t.getDate()); }
+  function dateLabel(ts) {
+    if (!ts) return '';
+    const t = new Date(ts);
+    return t.getFullYear() + '.' + pad2(t.getMonth() + 1) + '.' + pad2(t.getDate());
+  }
+  function downloadBlob(filename, blob) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }
+  function strVal(v) { return (v === undefined || v === null) ? '' : String(v).slice(0, 4000); }
+  function safeImage(v) {
+    return (typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) ? v : '';
+  }
+
+  /* ---------- 전화번호 · vCard ---------- */
+  function telIntl(tel) {
+    const d = String(tel || '').replace(/[^0-9+]/g, '');
+    if (d.startsWith('+82')) return d;
+    if (/^01[016789]/.test(d) && d.length >= 10) return '+82-' + d.slice(1, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+    if (d.startsWith('02') && d.length >= 9) return '+82-2-' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+    if (d.startsWith('0') && d.length >= 9) return '+82-' + d.slice(1, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+    if (/^1[5-9]\d{6}$/.test(d)) return d.slice(0, 4) + '-' + d.slice(4);
+    return d;
+  }
+  function cardToVcard(c) {
+    const lines = ['BEGIN:VCARD', 'VERSION:3.0'];
+    lines.push('N;CHARSET=UTF-8:' + vcardEscape(c.name || '') + ';;;;');
+    lines.push('FN;CHARSET=UTF-8:' + vcardEscape(c.name || '이름 없음'));
+    if (c.org || c.title) lines.push('ORG;CHARSET=UTF-8:' + vcardEscape(c.org || '') + (c.title ? ';' + vcardEscape(c.title) : ''));
+    if (c.title) lines.push('TITLE;CHARSET=UTF-8:' + vcardEscape(c.title));
+    if (c.mobile) lines.push('TEL;TYPE=CELL:' + telIntl(c.mobile));
+    if (c.phone) lines.push('TEL;TYPE=WORK,VOICE:' + telIntl(c.phone));
+    if (c.email) lines.push('EMAIL;TYPE=INTERNET:' + c.email);
+    if (c.address) lines.push('ADR;TYPE=WORK;CHARSET=UTF-8:;;' + vcardEscape(c.address) + ';;;;');
+    if (c.website) lines.push('URL:' + c.website);
+    if (c.memo) lines.push('NOTE;CHARSET=UTF-8:' + vcardEscape(c.memo));
+    lines.push('END:VCARD');
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  /* ---------- OCR 원문 → 명함 항목 분류 ---------- */
+  function formatPhoneKR(raw) {
+    let d = String(raw || '').replace(/[^\d]/g, '');
+    if (d.startsWith('82') && d.length > 10) d = '0' + d.slice(2);
+    if (/^01[016789]/.test(d)) {
+      if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+      if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    }
+    if (d.startsWith('02')) {
+      if (d.length === 9) return '02-' + d.slice(2, 5) + '-' + d.slice(5);
+      if (d.length === 10) return '02-' + d.slice(2, 6) + '-' + d.slice(6);
+    }
+    if (/^1[5-9]\d{6}$/.test(d)) return d.slice(0, 4) + '-' + d.slice(4);
+    if (d.startsWith('0')) {
+      if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+      if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    }
+    return d;
+  }
+
+  const TITLE_WORDS = ['대표이사', '부대표', '대표', '사장', '부사장', '전무', '상무', '이사장', '이사', '본부장', '실장', '팀장', '과장', '차장', '부장', '대리', '주임', '사원', '매니저', '소장', '원장', '부원장', '원감', '교수', '부교수', '조교수', '조교', '강사', '교사', '연구위원', '책임연구원', '선임연구원', '주임연구원', '수석연구원', '연구원', '전문위원', '위원장', '위원', '센터장', '파트장', '조장', '반장', '감독', '기사', '간호사', '응급구조사', '의사', '약사', '회계사', '변호사', '세무사', '노무사', '디자이너', '개발자', '엔지니어', '컨설턴트', '사무장', '사무국장', '지점장', '점장', '회장', '부회장', '고문', '자문', 'CEO', 'CTO', 'CFO', 'COO', 'CMO', 'Director', 'Manager', 'Professor', 'Doctor', 'Leader', 'Head', 'Founder', 'Partner'].sort((a, b) => b.length - a.length);
+  const ORG_WORDS = ['주식회사', '유한회사', '㈜', '(주)', '(유)', '병원', '의료원', '의료재단', '대학교', '대학', '연구원', '연구소', '센터', '재단', '협회', '학회', '공단', '공사', '위원회', '조합', '은행', '증권', '보험', '제약', '바이오', '테크', '시스템', '솔루션', '그룹', 'Inc', 'Ltd', 'Corp', 'Corporation', 'Company', 'Hospital', 'University', 'Institute', 'Agency', 'Group', 'Foundation', 'Laboratory'];
+  const STOP_LINE_WORDS = ['고객센터', '대표번호', '영업시간', '상담문의', '문의전화', '홈페이지', '팩스', 'Fax', 'TEL', 'Tel', 'Mobile', 'E-mail', 'Email', 'Address', 'Web'];  
+  const STOP_NAME_WORDS = ['회사', '병원', '대학', '학교', '센터', '연구', '부서', '사업', '영업', '상담', '문의', '전화', '휴대', '이메일', '주소', '팩스', '명함', '연락처', '홈페이지', '고객', '약도', '본부', '지점', '지사', '사무소', '학과', '학부', '재단', '협회', '학회', '기관'];
+  const ADDR_START_RE = /^(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|충북|충남|전라|전북|전남|경상|경북|경남|제주)(특별시|광역시|특별자치시|도|시)?/;
+
+  function isLikelyAddress(t) {
+    const s = String(t || '').trim();
+    if (s.length < 6) return false;
+    if (ADDR_START_RE.test(s) && /\d/.test(s) && /(시|도|구|군|로|길|동|읍|면)/.test(s)) return true;
+    if (/(특별시|광역시|특별자치시)/.test(s) && /\d/.test(s)) return true;
+    if (/(로|길)\s*\d+(-\d+)?/.test(s) && /(시|도|구|군)/.test(s)) return true;
+    if (/\d+\s*번지/.test(s) && /(동|읍|면|구|군|시)\s/.test(s)) return true;
+    return false;
+  }
+  function isNameShape(s) {
+    const t = String(s || '').replace(/\s+/g, '');
+    if (!/^[가-힣]{2,4}$/.test(t)) return false;
+    if (STOP_NAME_WORDS.some((w) => t.includes(w))) return false;
+    if (ORG_WORDS.some((w) => /[가-힣]/.test(w) && t.includes(w))) return false;
+    if (TITLE_WORDS.some((w) => !/[A-Za-z]/.test(w) && t === w)) return false;
+    return true;
+  }
+  function trimTokenBrackets(tok) {
+    let t = tok;
+    while (/^[(\[{]/.test(t) && /[)\]}]$/.test(t)) {
+      const open = t[0];
+      const close = open === '(' ? ')' : (open === '[' ? ']' : '}');
+      let depth = 0, closesAtEnd = false;
+      for (let i = 0; i < t.length; i++) {
+        if (t[i] === open) depth++;
+        else if (t[i] === close) { depth--; if (depth === 0) { closesAtEnd = (i === t.length - 1); break; } }
+      }
+      if (!closesAtEnd) break;
+      t = t.slice(1, -1);
+    }
+    return t;
+  }
+
+  function parseCardText(text) {
+    const out = { name: '', org: '', title: '', mobile: '', phone: '', email: '', address: '', website: '' };
+    const rawLines = String(text || '').replace(/\r/g, '').split('\n').map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    if (!rawLines.length) return out;
+
+    /* 1) 이메일·웹사이트 추출 */
+    const cleanLines = rawLines.map((orig) => {
+      let clean = orig;
+      clean = clean.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, (m) => { if (!out.email) out.email = m; return ' '; });
+      clean = clean.replace(/((?:https?:\/\/)?www\.[^\s]+|https?:\/\/[^\s]+|[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|co\.kr|or\.kr|ac\.kr|go\.kr|re\.kr|kr|io|dev|me|info|biz)(?:\/[^\s]*)?)/gi, (m) => {
+        const w = m.replace(/[.,;:)\]]+$/g, '');
+        if (w && !out.website && /\./.test(w) && !/\.(jpg|jpeg|png|gif|pdf|doc|docx|hwp)$/i.test(w)) {
+          out.website = /^https?:\/\//i.test(w) ? w : 'https://' + w;
+        }
+        return ' ';
+      });
+      return clean;
+    });
+
+    /* 2) 전화번호 추출 (팩스 줄은 제외) */
+    const phoneStripped = rawLines.map((line, i) => {
+      const isFax = /(fax|팩스)/i.test(line);
+      const found = [];
+      const re = /(?:^|[^\d])((?:\+?82[-\s.]?)?(?:0\d{1,2}[-\s.)]\d{3,4}[-\s.]\d{4}|1[5-9]\d{2}[-\s.]\d{4}|01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}))(?![\d])/g;
+      let m;
+      while ((m = re.exec(line)) !== null) found.push(m[1]);
+      const re2 = /(?:^|[^\d])(01[016789]\d{7,8})(?![\d])/g;
+      while ((m = re2.exec(line)) !== null) found.push(m[1]);
+      if (!isFax) {
+        found.forEach((raw) => {
+          const fmt = formatPhoneKR(raw);
+          const d = fmt.replace(/\D/g, '');
+          if (/^01[016789]/.test(d)) { if (!out.mobile) out.mobile = fmt; }
+          else if (d.length >= 8) { if (!out.phone) out.phone = fmt; }
+        });
+      }
+      let s = cleanLines[i];
+      found.forEach((raw) => { s = s.split(raw).join(' '); });
+      return s.replace(/\s+/g, ' ').trim();
+    });
+
+    /* 3) 주소 추출 */
+    const used = new Set();
+    let addrIdx = -1;
+    for (let i = 0; i < phoneStripped.length; i++) {
+      if (isLikelyAddress(phoneStripped[i])) { addrIdx = i; out.address = phoneStripped[i]; break; }
+    }
+    if (addrIdx >= 0) {
+      used.add(addrIdx);
+      const nxt = phoneStripped[addrIdx + 1];
+      if (nxt && nxt.length <= 26 && /(\d|층|호|빌딩|타워|프라자|아파트)/.test(nxt) && !isNameShape(nxt) && !ORG_WORDS.some((w) => nxt.includes(w))) {
+        out.address += ' ' + nxt;
+        used.add(addrIdx + 1);
+      }
+    }
+
+    /* 4) 직책 추출 (이름과 붙어 있는 경우도 분리) */
+    const lineInfo = phoneStripped.map((line, i) => {
+      const info = { idx: i, text: line, title: '', attachedName: '' };
+      if (!line || used.has(i)) return info;
+      const tokens = line.split(/[\s|·•,;/]+/).filter(Boolean);
+      const remain = [];
+      tokens.forEach((tok) => {
+        const t = trimTokenBrackets(tok);
+        if (!t) return;
+        const exact = TITLE_WORDS.find((tw) => t === tw || (/^[A-Za-z][A-Za-z ]+$/.test(tw) && t.toLowerCase() === tw.toLowerCase()));
+        if (exact) { if (!info.title) info.title = exact; return; }
+        let att = null;
+        for (const tw of TITLE_WORDS) {
+          if (tw.length < 2 || /[A-Za-z]/.test(tw)) continue;
+          if (ORG_WORDS.some((ow) => tw === ow || tw.includes(ow) || ow.includes(tw))) continue;
+          if (t.length > tw.length + 1 && t.endsWith(tw) && isNameShape(t.slice(0, -tw.length))) { att = { tw: tw, n: t.slice(0, -tw.length) }; break; }
+          if (t.length > tw.length + 1 && t.startsWith(tw) && isNameShape(t.slice(tw.length))) { att = { tw: tw, n: t.slice(tw.length) }; break; }
+        }
+        if (att) { if (!info.title) info.title = att.tw; if (!info.attachedName) info.attachedName = att.n; return; }
+        remain.push(tok);
+      });
+      info.text = remain.join(' ');
+      return info;
+    });
+    const titleLines = lineInfo.filter((li) => li.title);
+
+    /* 5) 이름 추출 */
+    const nameCands = [];
+    lineInfo.forEach((li) => {
+      if (li.attachedName) nameCands.push({ name: li.attachedName, score: 6, idx: li.idx });
+      if (!li.text || used.has(li.idx)) return;
+      const text = li.text.trim();
+      const compact = text.replace(/\s+/g, '');
+      const hasOrg = ORG_WORDS.some((w) => text.includes(w));
+      if (isNameShape(compact) && !hasOrg && !isLikelyAddress(text)) {
+        nameCands.push({ name: text, score: 5, idx: li.idx });
+      } else {
+        text.split(/[\s|·•,;/]+/).filter(Boolean).forEach((tk) => {
+          if (isNameShape(tk)) nameCands.push({ name: tk, score: hasOrg ? 2 : 3, idx: li.idx });
+        });
+      }
+    });
+    nameCands.sort((a, b) => b.score - a.score || a.idx - b.idx);
+    if (nameCands.length) out.name = nameCands[0].name;
+    if (!out.name) {
+      const en = lineInfo.find((li) => !used.has(li.idx) && /^[A-Z][a-zA-Z]+(\s+[A-Z][a-zA-Z]+){1,2}$/.test(li.text.trim()) && !ORG_WORDS.some((w) => li.text.includes(w)) && !STOP_LINE_WORDS.some((w) => li.text.includes(w)));
+      if (en) out.name = en.text.trim();
+    }
+    /* 직책은 이름과 같은 줄(또는 바로 옆 줄)에 있는 것을 우선 */
+    if (titleLines.length) {
+      const nameLineIdx = nameCands.length ? nameCands[0].idx : -1;
+      const rank = (li) => {
+        if (nameLineIdx < 0) return [2, li.idx];
+        const d = Math.abs(li.idx - nameLineIdx);
+        return [li.idx === nameLineIdx ? 0 : (d === 1 ? 1 : 2), d];
+      };
+      titleLines.sort((a, b) => {
+        const ra = rank(a), rb = rank(b);
+        return ra[0] - rb[0] || ra[1] - rb[1];
+      });
+      out.title = titleLines[0].title;
+    }
+
+    /* 6) 소속 추출 */
+    const orgCands = [];
+    lineInfo.forEach((li) => {
+      if (!li.text || used.has(li.idx)) return;
+      let t = li.text.trim();
+      if (t.length < 2) return;
+      if (out.name && t.replace(/\s+/g, '') === out.name.replace(/\s+/g, '')) return;
+      if (isLikelyAddress(t)) return;
+      if (out.name && t.includes(out.name)) {
+        t = t.replace(out.name, '').replace(/^[\s|·•,;/]+|[\s|·•,;/]+$/g, '');
+        if (t.length < 2) return;
+      }
+      if (STOP_LINE_WORDS.some((w) => t.includes(w)) && !ORG_WORDS.some((w) => t.includes(w))) return;
+      if (!/[가-힣A-Za-z]/.test(t)) return;
+      let score = 0;
+      if (ORG_WORDS.some((w) => t.includes(w))) score += 5;
+      if (/(과|부|처|실|팀|본부|센터|연구소|연구원|병원|대학교|회사|그룹)$/.test(t)) score += 2;
+      if (t.length >= 4) score += 1;
+      orgCands.push({ org: t, score: score, idx: li.idx });
+    });
+    orgCands.sort((a, b) => b.score - a.score || a.idx - b.idx);
+    if (orgCands.length && orgCands[0].score >= 1) out.org = orgCands[0].org;
+
+    /* 7) 남은 이름 후보가 아직 없고 문자열이 이름처럼 보이면 보정 */
+    if (!out.org && out.title) {
+      const li = lineInfo.find((x) => x.title && x.text && x.idx !== (nameCands[0] && nameCands[0].idx));
+      if (li) out.org = li.text.trim();
+    }
+    return out;
+  }
+
+  /* ---------- 목록 · 상세 · 폼 ---------- */
+  function cardSub(c) { return [c.org, c.title].filter(Boolean).join(' · '); }
+  function cardMatches(c, q) {
+    if (!q) return true;
+    return [c.name, c.org, c.title, c.mobile, c.phone, c.email, c.address, c.memo, c.website].some((v) => String(v || '').toLowerCase().includes(q));
+  }
+  function renderWalletList() {
+    const q = ($('walletSearch').value || '').trim().toLowerCase();
+    const list = $('walletList');
+    list.innerHTML = '';
+    $('walletCount').textContent = walletCards.length ? walletCards.length + '장' : '';
+    $('walletEmpty').style.display = walletCards.length ? 'none' : 'block';
+    if (!walletCards.length) return;
+    const filtered = walletCards.filter((c) => cardMatches(c, q));
+    if (!filtered.length) {
+      const p = document.createElement('p'); p.className = 'w-noresult'; p.textContent = '검색 결과가 없습니다';
+      list.appendChild(p); return;
+    }
+    const NS = 'http://www.w3.org/2000/svg';
+    filtered.forEach((c) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'w-item';
+      if (c.thumb || c.image) {
+        const img = document.createElement('img'); img.className = 'w-thumb'; img.alt = ''; img.loading = 'lazy'; img.src = c.thumb || c.image;
+        btn.appendChild(img);
+      } else {
+        const ph = document.createElement('span'); ph.className = 'w-thumb-ph'; ph.textContent = '명함';
+        btn.appendChild(ph);
+      }
+      const meta = document.createElement('span'); meta.className = 'w-meta';
+      const nm = document.createElement('span'); nm.className = 'w-name'; nm.textContent = c.name || '(이름 없음)'; meta.appendChild(nm);
+      const subText = cardSub(c) || c.email || '';
+      if (subText) { const sub = document.createElement('span'); sub.className = 'w-sub'; sub.textContent = subText; meta.appendChild(sub); }
+      const num = c.mobile || c.phone || '';
+      if (num) { const p2 = document.createElement('span'); p2.className = 'w-phone'; p2.textContent = num; meta.appendChild(p2); }
+      btn.appendChild(meta);
+      const chev = document.createElementNS(NS, 'svg');
+      chev.setAttribute('class', 'w-chev'); chev.setAttribute('viewBox', '0 0 8 14'); chev.setAttribute('fill', 'none');
+      chev.setAttribute('stroke', 'currentColor'); chev.setAttribute('stroke-width', '1.6'); chev.setAttribute('stroke-linecap', 'round'); chev.setAttribute('stroke-linejoin', 'round');
+      const path = document.createElementNS(NS, 'path'); path.setAttribute('d', 'M1.5 1L6.5 7l-5 6'); chev.appendChild(path);
+      btn.appendChild(chev);
+      btn.addEventListener('click', () => openDetail(c.id));
+      list.appendChild(btn);
+    });
+  }
+  function refreshWallet() {
+    return dbGetAllCards().then((all) => {
+      walletCards = (all || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderWalletList();
+    }).catch(() => {
+      walletCards = []; renderWalletList();
+      toast('명함첩을 불러오지 못했습니다');
+    });
+  }
+
+  function syncSheetLock() {
+    document.body.style.overflow = document.querySelector('.sheet.open') ? 'hidden' : '';
+  }
+  function openSheet(id) { const el = $(id); el.classList.add('open'); el.scrollTop = 0; syncSheetLock(); }
+  function closeSheet(id) { $(id).classList.remove('open'); syncSheetLock(); }
+
+  function openDetail(id) {
+    const c = walletCards.find((x) => x.id === id);
+    if (!c) return;
+    detailCardId = id;
+    const photoWrap = $('detailPhotoWrap'), photo = $('detailPhoto');
+    if (c.image) { photo.src = c.image; photoWrap.style.display = 'flex'; }
+    else { photo.removeAttribute('src'); photoWrap.style.display = 'none'; }
+    $('detailName').textContent = c.name || '(이름 없음)';
+    $('detailSub').textContent = cardSub(c);
+    $('detailSub').style.display = cardSub(c) ? 'block' : 'none';
+    const phoneNum = c.mobile || c.phone || '';
+    const setAct = (el, href) => {
+      if (href) { el.classList.remove('disabled'); el.setAttribute('href', href); }
+      else { el.classList.add('disabled'); el.removeAttribute('href'); }
+    };
+    setAct($('actCall'), phoneNum ? 'tel:' + phoneNum.replace(/[^0-9+]/g, '') : '');
+    setAct($('actSms'), phoneNum ? 'sms:' + telIntl(phoneNum).replace(/[^0-9+]/g, '') : '');
+    setAct($('actMail'), c.email ? 'mailto:' + c.email : '');
+    const info = $('detailInfo'); info.innerHTML = '';
+    const rows = [['휴대전화', c.mobile], ['유선전화', c.phone], ['이메일', c.email], ['소속', c.org], ['직책', c.title], ['주소', c.address], ['웹사이트', c.website], ['메모', c.memo], ['추가일', dateLabel(c.createdAt)]];
+    rows.forEach((pair) => {
+      const label = pair[0], value = pair[1];
+      if (!value) return;
+      const row = document.createElement('div'); row.className = 'd-row';
+      const dt = document.createElement('dt'); dt.textContent = label;
+      const dd = document.createElement('dd');
+      if (label === '웹사이트' && /^https?:\/\//i.test(value)) {
+        const a = document.createElement('a'); a.className = 'd-link'; a.href = value; a.target = '_blank'; a.rel = 'noopener'; a.textContent = value; dd.appendChild(a);
+      } else { dd.textContent = value; }
+      row.appendChild(dt); row.appendChild(dd); info.appendChild(row);
+    });
+    openSheet('detailView');
+  }
+
+  function fillCardForm(data, onlyEmpty) {
+    Object.keys(CARD_FIELDS).forEach((k) => {
+      const el = $(CARD_FIELDS[k]);
+      const v = data[k] || '';
+      if (onlyEmpty) { if (!el.value.trim() && v) el.value = v; }
+      else el.value = v;
+    });
+  }
+  function readCardForm() {
+    const c = {};
+    Object.keys(CARD_FIELDS).forEach((k) => { c[k] = $(CARD_FIELDS[k]).value.trim(); });
+    return c;
+  }
+  function renderFormPhoto() {
+    const img = $('formPhoto');
+    if (formState && formState.image) { img.src = formState.image; img.hidden = false; $('formPhotoEmpty').hidden = true; }
+    else { img.removeAttribute('src'); img.hidden = true; $('formPhotoEmpty').hidden = false; }
+  }
+  function renderFormRaw() {
+    const wrap = $('formRawWrap');
+    if (formState && formState.ocrText) { $('formRawText').textContent = formState.ocrText; wrap.hidden = false; }
+    else { $('formRawText').textContent = ''; wrap.hidden = true; }
+  }
+  function setOcrStatus(msg, pct, isError) {
+    const box = $('ocrStatus');
+    if (!msg) { box.classList.remove('show', 'err'); $('ocrBarFill').style.width = '0%'; $('ocrText').textContent = ''; return; }
+    box.classList.add('show');
+    box.classList.toggle('err', !!isError);
+    $('ocrBarFill').style.width = Math.max(0, Math.min(100, pct || 0)) + '%';
+    $('ocrText').textContent = msg;
+  }
+  function openCardForm(card) {
+    const editing = !!card;
+    formState = {
+      id: editing ? card.id : newCardId(),
+      createdAt: editing ? (card.createdAt || Date.now()) : Date.now(),
+      image: editing ? (card.image || '') : '',
+      thumb: editing ? (card.thumb || '') : '',
+      ocrText: editing ? (card.ocrText || '') : ''
+    };
+    $('formTitle').textContent = editing ? '명함 수정' : '명함 추가';
+    fillCardForm(editing ? card : {}, false);
+    renderFormPhoto();
+    renderFormRaw();
+    setOcrStatus('', 0, false);
+    $('btnOcr').disabled = false; $('btnOcr').textContent = '글자 인식';
+    openSheet('formView');
+  }
+
+  /* ---------- 사진 압축(기기 안에서만) ---------- */
+  function loadImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image-load')); };
+      img.src = url;
+    });
+  }
+  function toJpegDataUrl(img, maxDim, quality) {
+    const sw = img.naturalWidth || img.width, sh = img.naturalHeight || img.height;
+    const scale = Math.min(1, maxDim / Math.max(sw, sh));
+    const w = Math.max(1, Math.round(sw * scale)), h = Math.max(1, Math.round(sh * scale));
+    const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+  async function compressCardImage(file) {
+    const img = await loadImageFile(file);
+    return { image: toJpegDataUrl(img, 1400, 0.72), thumb: toJpegDataUrl(img, 220, 0.7) };
+  }
+
+  /* ---------- OCR (Tesseract.js, 버튼을 누를 때만 CDN에서 지연 로드) ---------- */
+  function loadTesseract() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (tessPromise) return tessPromise;
+    tessPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = TESS_URL; s.async = true;
+      s.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('tesseract-missing'));
+      s.onerror = () => { tessPromise = null; reject(new Error('cdn-load')); };
+      document.head.appendChild(s);
+    });
+    return tessPromise;
+  }
+  async function ensureOcrWorker(Tesseract) {
+    if (ocrWorker) return ocrWorker;
+    const onLog = (m) => {
+      if (!m) return;
+      const st = m.status || '';
+      const p = typeof m.progress === 'number' ? m.progress : 0;
+      if (st === 'recognizing text') setOcrStatus('글자를 읽는 중… ' + Math.round(p * 100) + '%', 55 + p * 45);
+      else if (/language|traineddata/i.test(st)) setOcrStatus('한글·영문 인식 데이터를 내려받는 중… ' + Math.round(p * 100) + '%', 10 + p * 35);
+      else if (/core|initializ/i.test(st)) setOcrStatus('인식 엔진을 준비하는 중…', Math.max(5, p * 20));
+    };
+    ocrWorker = await Tesseract.createWorker(['kor', 'eng'], 1, {
+      langPath: TESS_LANG_PATH,
+      logger: onLog,
+      errorHandler: (e) => console.warn('[OCR]', e)
+    });
+    return ocrWorker;
+  }
+
+  /* ---------- 명함첩 표시/탭 ---------- */
+  function setWalletTab(tab) {
+    document.body.classList.toggle('tab-card', tab === 'card');
+    document.body.classList.toggle('tab-wallet', tab === 'wallet');
+    document.querySelectorAll('.tab').forEach((b) => {
+      const on = b.getAttribute('data-tab') === tab;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    window.scrollTo(0, 0);
+    if (tab === 'wallet') refreshWallet();
+  }
+
+  /* ---------- 이벤트 연결 ---------- */
+  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => setWalletTab(b.getAttribute('data-tab'))));
+  $('walletSearch').addEventListener('input', renderWalletList);
+  $('btnAddCard').addEventListener('click', () => openCardForm(null));
+  $('btnDetailBack').addEventListener('click', () => { closeSheet('detailView'); detailCardId = null; refreshWallet(); });
+  $('btnDetailEdit').addEventListener('click', () => { const c = walletCards.find((x) => x.id === detailCardId); if (c) openCardForm(c); });
+  $('btnDetailDelete').addEventListener('click', () => {
+    const c = walletCards.find((x) => x.id === detailCardId);
+    if (!c) return;
+    if (!window.confirm('이 명함을 삭제할까요?\n삭제하면 되돌릴 수 없습니다.')) return;
+    dbDeleteCard(c.id).then(() => {
+      closeSheet('detailView'); detailCardId = null;
+      toast('명함을 삭제했습니다');
+      return refreshWallet();
+    }).catch(() => toast('삭제하지 못했습니다'));
+  });
+  $('actVcf').addEventListener('click', () => {
+    const c = walletCards.find((x) => x.id === detailCardId);
+    if (!c) return;
+    const fname = (c.name || '연락처').replace(/[\\/:*?"<>|]/g, '') + '.vcf';
+    downloadBlob(fname, new Blob(['\ufeff', cardToVcard(c)], { type: 'text/vcard;charset=utf-8' }));
+    toast('연락처 파일을 저장했습니다');
+  });
+  $('btnFormBack').addEventListener('click', () => {
+    closeSheet('formView'); formState = null;
+    if (!$('detailView').classList.contains('open')) setWalletTab('wallet');
+  });
+  $('btnTakePhoto').addEventListener('click', () => $('photoCamera').click());
+  $('btnPickPhoto').addEventListener('click', () => $('photoGallery').click());
+  const onPhotoChange = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file || !formState) return;
+    if (!/^image\//.test(file.type)) { toast('이미지 파일만 선택할 수 있습니다'); return; }
+    try {
+      toast('사진을 불러오는 중…');
+      const out = await compressCardImage(file);
+      formState.image = out.image; formState.thumb = out.thumb;
+      renderFormPhoto();
+      toast('사진을 불러왔습니다. 글자 인식을 눌러 보세요');
+    } catch (err) {
+      toast('사진을 처리할 수 없습니다');
+    }
+  };
+  $('photoCamera').addEventListener('change', onPhotoChange);
+  $('photoGallery').addEventListener('change', onPhotoChange);
+
+  $('btnOcr').addEventListener('click', async () => {
+    if (ocrBusy || !formState) return;
+    if (!formState.image) { toast('먼저 명함 사진을 촬영하거나 선택해 주세요'); return; }
+    if (!navigator.onLine) {
+      setOcrStatus('오프라인 상태에서는 글자 인식 모델을 내려받을 수 없습니다. 아래 칸에 직접 입력해 주세요.', 0, true);
+      toast('오프라인에서는 사진을 보며 직접 입력해 주세요');
+      return;
+    }
+    ocrBusy = true;
+    const btn = $('btnOcr');
+    btn.disabled = true; btn.textContent = '인식 중…';
+    try {
+      setOcrStatus('글자 인식 준비 중…', 3);
+      const Tesseract = await loadTesseract();
+      const worker = await ensureOcrWorker(Tesseract);
+      setOcrStatus('글자를 읽는 중…', 60);
+      const res = await worker.recognize(formState.image);
+      const text = (res && res.data && res.data.text) ? res.data.text.trim() : '';
+      formState.ocrText = text;
+      renderFormRaw();
+      if (!text) {
+        setOcrStatus('글자를 찾지 못했습니다. 사진을 다시 찍거나 아래에 직접 입력해 주세요.', 100, true);
+        toast('글자를 찾지 못했습니다');
+      } else {
+        const parsed = parseCardText(text);
+        fillCardForm(parsed, true);
+        const found = Object.keys(parsed).filter((k) => parsed[k]).length;
+        if (found) {
+          setOcrStatus('인식 결과 ' + found + '개 항목을 채웠습니다. 확인하고 필요하면 수정하세요.', 100, false);
+          toast('인식 결과를 확인해 주세요');
+        } else {
+          setOcrStatus('글자는 읽었지만 항목을 분류하지 못했습니다. 아래에 직접 입력해 주세요.', 100, true);
+        }
+      }
+    } catch (err) {
+      console.warn('[OCR]', err);
+      if (ocrWorker) { try { await ocrWorker.terminate(); } catch (e) {} ocrWorker = null; }
+      setOcrStatus('글자 인식에 실패했습니다. 오프라인이거나 네트워크가 느릴 수 있습니다. 아래에 직접 입력해 주세요.', 0, true);
+      toast('글자 인식에 실패했습니다 — 직접 입력할 수 있어요');
+    } finally {
+      ocrBusy = false;
+      btn.disabled = false; btn.textContent = '글자 인식';
+    }
+  });
+
+  $('btnFormSave').addEventListener('click', async () => {
+    if (!formState) return;
+    const data = readCardForm();
+    if (!data.name && !data.mobile && !data.phone && !data.email) {
+      toast('이름이나 전화번호를 하나 이상 입력해 주세요');
+      return;
+    }
+    const card = Object.assign({}, data, {
+      id: formState.id, createdAt: formState.createdAt, updatedAt: Date.now(),
+      image: formState.image || '', thumb: formState.thumb || '', ocrText: formState.ocrText || ''
+    });
+    try { await dbPutCard(card); }
+    catch (e) { toast('저장하지 못했습니다 (기기 저장 공간을 확인해 주세요)'); return; }
+    const fromDetail = $('detailView').classList.contains('open');
+    closeSheet('formView'); formState = null;
+    toast('명함을 저장했습니다');
+    await refreshWallet();
+    if (fromDetail) openDetail(card.id);
+  });
+
+  /* ---------- JSON 백업/복원 · CSV ---------- */
+  $('btnExportJson').addEventListener('click', () => {
+    if (!walletCards.length) { toast('내보낼 명함이 없습니다'); return; }
+    const payload = { app: 'myeongjae-card-wallet', version: 1, exportedAt: new Date().toISOString(), cards: walletCards };
+    downloadBlob('명함첩_백업_' + dateStamp() + '.json', new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+    toast(walletCards.length + '장을 JSON 백업으로 저장했습니다');
+  });
+  $('btnExportCsv').addEventListener('click', () => {
+    if (!walletCards.length) { toast('내보낼 명함이 없습니다'); return; }
+    const esc = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
+    const head = ['이름', '소속', '직책', '휴대전화', '유선전화', '이메일', '주소', '웹사이트', '메모', '추가일'];
+    const rows = walletCards.map((c) => [c.name, c.org, c.title, c.mobile, c.phone, c.email, c.address, c.website, c.memo, dateLabel(c.createdAt)].map(esc).join(','));
+    const csv = '\ufeff' + head.join(',') + '\r\n' + rows.join('\r\n') + '\r\n';
+    downloadBlob('명함첩_' + dateStamp() + '.csv', new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    toast(walletCards.length + '장을 CSV로 저장했습니다');
+  });
+  $('btnImportJson').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const arr = Array.isArray(data) ? data : (data && Array.isArray(data.cards) ? data.cards : null);
+      if (!arr) throw new Error('bad-format');
+      const list = arr.filter((c) => c && typeof c === 'object').map((c) => ({
+        id: (typeof c.id === 'string' && c.id) ? c.id.slice(0, 80) : newCardId(),
+        name: strVal(c.name), org: strVal(c.org), title: strVal(c.title), mobile: strVal(c.mobile), phone: strVal(c.phone),
+        email: strVal(c.email), address: strVal(c.address), website: strVal(c.website), memo: strVal(c.memo),
+        image: safeImage(c.image), thumb: safeImage(c.thumb), ocrText: strVal(c.ocrText).slice(0, 20000),
+        createdAt: Number(c.createdAt) || Date.now(), updatedAt: Number(c.updatedAt) || Date.now()
+      }));
+      if (!list.length) { toast('가져올 명함이 없습니다'); return; }
+      for (const c of list) await dbPutCard(c);
+      await refreshWallet();
+      toast(list.length + '장을 가져왔습니다');
+    } catch (err) {
+      toast('백업 파일을 읽을 수 없습니다 (JSON 형식 확인)');
+    }
+  });
+
+  /* ---------- 최초 진입: standalone 또는 ?wallet=1 / #wallet 일 때만 명함첩 표시 ---------- */
+  const walletParams = new URLSearchParams(location.search);
+  const walletByUrl = walletParams.get('wallet') === '1' || location.hash === '#wallet';
+  const standaloneApp = isStandalone || window.navigator.standalone === true;
+  if (standaloneApp || walletByUrl) {
+    document.body.classList.add('wallet-on');
+    setWalletTab(walletByUrl ? 'wallet' : 'card');
+  } else {
+    document.body.classList.add('tab-card');
+  }
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#wallet' && !document.body.classList.contains('wallet-on')) {
+      document.body.classList.add('wallet-on');
+      setWalletTab('wallet');
+    }
   });
 })();
 
