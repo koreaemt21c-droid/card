@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N;CHARSET=UTF-8:최명재;;;;
+FN;CHARSET=UTF-8:최명재
+ORG;CHARSET=UTF-8:서울대학교병원;응급의학과
+TITLE;CHARSET=UTF-8:응급구조사 팀장
+TEL;TYPE=CELL:+82-10-4322-7746
+EMAIL;TYPE=INTERNET:koreaemt@snuh.org
+ADR;TYPE=WORK;CHARSET=UTF-8:;;서울 종로구 대학로 101 (연건동\, 서울대학교병원) 권역응급의료센터;;;;
+NOTE;CHARSET=UTF-8:응급구조사 팀장 / NAEMT Faculty / NAEMT PHTLS Instructor / NAEMT TCCC Instructor / NAEMT TECC Instructor / AHA BLS
+END:VCARD

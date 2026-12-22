@@ -665,20 +665,46 @@ const CONFIG = {
     ];
     return lines.join('\r\n') + '\r\n';
   }
+  /* 정적 choi.vcf(서버 파일)가 있으면 그것을 우선 사용한다 — 안드로이드·아이폰 연락처 앱 호환성이 더 좋다.
+     없거나 오프라인 등으로 확인되지 않으면 BOM 없는 buildVcard() 결과를 즉석 다운로드한다. */
+  let staticVcfOk = false;
+  fetch('./choi.vcf', { method: 'HEAD', cache: 'no-store' })
+    .then((r) => { staticVcfOk = !!r.ok; })
+    .catch(() => { staticVcfOk = false; });
+
+  function saveVcardBlob() {
+    const blob = new Blob([buildVcard()], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = CONFIG.name + '.vcf';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+  }
+
   $('btnSave').addEventListener('click', () => {
     try {
-      const blob = new Blob(['\ufeff', buildVcard()], { type: 'text/vcard;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = CONFIG.name + '.vcf';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      if (staticVcfOk) {
+        const a = document.createElement('a');
+        a.href = new URL('./choi.vcf', location.href).href;
+        a.download = CONFIG.name + '.vcf';
+        a.type = 'text/vcard';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } else {
+        saveVcardBlob();
+      }
       toast('연락처 파일을 저장했습니다');
     } catch (e) {
-      toast('연락처 저장을 열 수 없습니다');
+      try {
+        saveVcardBlob();
+        toast('연락처 파일을 저장했습니다');
+      } catch (e2) {
+        toast('연락처 저장을 열 수 없습니다');
+      }
     }
   });
 
@@ -1290,7 +1316,7 @@ const CONFIG = {
     const c = walletCards.find((x) => x.id === detailCardId);
     if (!c) return;
     const fname = (c.name || '연락처').replace(/[\\/:*?"<>|]/g, '') + '.vcf';
-    downloadBlob(fname, new Blob(['\ufeff', cardToVcard(c)], { type: 'text/vcard;charset=utf-8' }));
+    downloadBlob(fname, new Blob([cardToVcard(c)], { type: 'text/vcard;charset=utf-8' }));
     toast('연락처 파일을 저장했습니다');
   });
   $('btnFormBack').addEventListener('click', () => {
@@ -1394,6 +1420,7 @@ const CONFIG = {
     const esc = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
     const head = ['이름', '소속', '직책', '휴대전화', '유선전화', '이메일', '주소', '웹사이트', '메모', '추가일'];
     const rows = walletCards.map((c) => [c.name, c.org, c.title, c.mobile, c.phone, c.email, c.address, c.website, c.memo, dateLabel(c.createdAt)].map(esc).join(','));
+    /* CSV는 Excel에서 한글이 깨지지 않도록 UTF-8 BOM을 붙인다 (vCard .vcf에는 BOM을 넣지 않는다) */
     const csv = '\ufeff' + head.join(',') + '\r\n' + rows.join('\r\n') + '\r\n';
     downloadBlob('명함첩_' + dateStamp() + '.csv', new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     toast(walletCards.length + '장을 CSV로 저장했습니다');
