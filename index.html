@@ -12,6 +12,11 @@
 <meta property="og:image" content="assets/profile.jpg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="최명재">
+<meta name="application-name" content="최명재 명함">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171719'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='700'%3ECM%3C/text%3E%3C/svg%3E">
 <style>
 @font-face{
@@ -59,6 +64,9 @@ a{color:inherit;text-decoration:none}
 }
 .icon-btn svg{display:block}
 .icon-btn.qr svg{width:21px;height:21px}
+.icon-btn.install svg{width:20px;height:20px}
+.icon-btn[hidden]{display:none}
+.topbar-actions{display:flex;align-items:center;gap:2px}
 
 /* ---------- 상단 프로필 사진 + 오버레이 카드 ---------- */
 main{padding-top:64px}
@@ -176,6 +184,12 @@ button.chip:active{background:rgba(255,255,255,.28)}
 }
 .btn-copy{background:#f1f1f4;color:#111}
 .btn-close{background:#111;color:#fff}
+
+/* 홈 화면 설치(standalone) 모드: 상태바 영역만큼 여백 확보 (일반 브라우저에서는 변화 없음) */
+@media (display-mode: standalone){
+  .topbar{padding-top:env(safe-area-inset-top,0px);height:calc(64px + env(safe-area-inset-top,0px))}
+  main{padding-top:calc(64px + env(safe-area-inset-top,0px))}
+}
 </style>
 </head>
 <body>
@@ -186,9 +200,14 @@ button.chip:active{background:rgba(255,255,255,.28)}
     <button class="icon-btn close" id="btnClose" aria-label="닫기">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
-    <button class="icon-btn qr" id="btnQr" aria-label="QR 코드 보기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z" stroke-linecap="round"/></svg>
-    </button>
+    <div class="topbar-actions">
+      <button class="icon-btn install" id="btnInstall" aria-label="홈 화면에 추가" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>
+      </button>
+      <button class="icon-btn qr" id="btnQr" aria-label="QR 코드 보기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -474,7 +493,41 @@ const CONFIG = {
       document.body.removeChild(ta);
     }
   });
+
+  /* ---------- 홈 화면에 추가 (Android Chrome 설치 버튼) ---------- */
+  const btnInstall = $('btnInstall');
+  let deferredPrompt = null;
+  const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+  if (isStandalone) btnInstall.hidden = true;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    btnInstall.hidden = false;
+  });
+  btnInstall.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    btnInstall.hidden = true;
+    deferredPrompt.prompt();
+    try {
+      const choice = await deferredPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') toast('홈 화면에 추가되었습니다');
+    } catch (e) { /* 사용자가 설치 창을 닫은 경우 */ }
+    deferredPrompt = null;
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    btnInstall.hidden = true;
+    toast('홈 화면에 추가되었습니다');
+  });
 })();
+
+/* ---------- 서비스 워커 등록 (오프라인 지원) ---------- */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

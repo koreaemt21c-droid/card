@@ -7,11 +7,16 @@
 ```
 digital_card/
 ├── index.html                  ← 명함 본체 (스타일 + 동작 + CONFIG 전부 포함)
+├── manifest.webmanifest        ← PWA 웹앱 매니페스트 (홈 화면 설치용)
+├── sw.js                       ← 서비스 워커 (프리캐시 → 오프라인에서도 열림)
 ├── assets/
 │   ├── profile.jpg             ← 프로필 사진 (원본 프로필 이미지)
 │   ├── logo_box.jpg            ← SNUH 서울대학교병원 로고
 │   ├── PretendardVariable.woff2 ← 한글 웹폰트 (Pretendard)
-│   └── qrcode.min.js           ← QR코드 생성 라이브러리 (오프라인 동작)
+│   ├── qrcode.min.js           ← QR코드 생성 라이브러리 (오프라인 동작)
+│   ├── icon-192.png            ← PWA 앱 아이콘 192×192 (any maskable)
+│   ├── icon-512.png            ← PWA 앱 아이콘 512×512 (any maskable)
+│   └── apple-touch-icon.png    ← iOS 홈 화면 아이콘 180×180
 ├── deploy.sh                   ← GitHub Pages 배포 스크립트
 └── README.md
 ```
@@ -78,3 +83,16 @@ bash deploy.sh
 
 - QR코드는 열려 있는 페이지 주소(`location.href`)로 자동 생성됩니다. 고정 주소를 쓰고 싶으면 `CONFIG.cardUrl`에 원하는 주소를 넣으세요.
 - 화면은 모바일 390px 기준으로 스크린샷 비율을 그대로 맞췄고, 데스크톱에서는 430px 폭의 가운데 정렬 카드로 보입니다.
+
+## PWA(홈 화면 설치형 웹앱) 기능
+
+- **매니페스트**: `manifest.webmanifest` — 이름 `최명재 명함`, 짧은 이름 `최명재`, `display: standalone`, `orientation: portrait`, 테마/배경 `#171719`, 아이콘 192·512(any maskable).
+- **서비스 워커**: `sw.js` — 명함의 정적 자산 전체를 프리캐시해서 **비행기 모드에서도 명함과 QR 모달이 바로 열립니다.**
+  - 페이지(HTML)는 온라인이면 네트워크 최신본을 받고, 오프라인이면 캐시본을 보여 줍니다.
+  - 그 밖의 자산은 캐시 우선으로 즉시 열고 뒤에서 최신본으로 갱신합니다.
+  - **명함을 수정해 배포할 때는 `sw.js` 맨 위의 `CACHE_VERSION`을 올려 주면** 기기들이 새 버전으로 자동 갱신됩니다.
+- **설치 버튼**: Android Chrome에서 설치 가능해지면 상단 바 오른쪽(QR 버튼 왼쪽)에 작은 설치 아이콘이 나타납니다. 누르면 한 번에 홈 화면에 추가됩니다. (설치 안내가 뜨지 않는 브라우저에서는 보이지 않습니다.)
+- **갤럭시에서 홈 화면에 추가하는 방법**
+  - 크롬: 주소창 오른쪽 `⋮` → **홈 화면에 추가** → **설치**
+  - 삼성 인터넷: 오른쪽 아래 `≡` → **현재 페이지 추가** → **홈 화면**
+  - 설치 후에는 주소창 없는 앱처럼 열리고, 오프라인에서도 바로 열립니다.
