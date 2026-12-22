@@ -28,7 +28,7 @@ digital_card/
   - `+4` 클릭 → `NAEMT PHTLS Instructor`, `NAEMT TCCC Instructor`, `NAEMT TECC Instructor`, `AHA BLS` 가 부드럽게 펼쳐지고 `∧ 닫기` 버튼이 나타남
   - `∧ 닫기` 클릭 → 다시 `+4`로 접힘
 - 휴대전화 `tel:` 연결, 이메일 `mailto:` 연결, 주소 클릭 시 네이버 지도 검색 열림
-- 인스타그램 · 페이스북 행 (아래 CONFIG에 URL만 넣으면 연결됨)
+- 인스타그램(@myeongjaechoi) · 페이스북 행 — 새 탭으로 프로필 열림 (아래 CONFIG에서 주소 수정 가능)
 - 하단 고정 `연락처 저장` 버튼 → `최명재.vcf` 다운로드 (이름·직함·소속·전화·이메일·주소·태그 포함)
 - 우측 상단 QR 버튼 → 내 명함 QR코드 모달 (현재 페이지 주소 기준, 링크 복사 포함)
 
@@ -38,16 +38,16 @@ digital_card/
 
 ```js
 const CONFIG = {
-  /* 인스타그램 프로필 주소 — 예: 'https://www.instagram.com/myeongjaechoi' */
-  instagram: '',
-  /* 페이스북 프로필 주소 — 예: 'https://www.facebook.com/profile.php?id=...' */
-  facebook: '',
+  /* 인스타그램 프로필 주소 — @myeongjaechoi */
+  instagram: 'https://www.instagram.com/myeongjaechoi/',
+  /* 페이스북 프로필 주소 — 본인 프로필 공유 링크 */
+  facebook: 'https://www.facebook.com/share/1FkvcrzgCT/',
   ...
 ```
 
 - 위 두 줄의 따옴표 안에 각각 주소(URL)를 넣고 저장(push)하면 바로 반영됩니다.
 - 비워 두면 누를 때 `인스타그램 링크를 설정해 주세요` / `페이스북 링크를 설정해 주세요` 안내만 뜹니다.
-- 참고: 원래 SLICE 명함에 등록된 주소는 인스타그램 `https://www.instagram.com/myeongjaechoi`, 페이스북 `https://www.facebook.com/share/1C8eoooxGc/` 입니다. (주석으로만 남겨 두었으니 쓰실 주소로 직접 채워 주세요.)
+- 현재는 위 주소로 연결되어 있습니다. (참고: 원래 SLICE 명함에 등록된 페이스북 주소는 `https://www.facebook.com/share/1C8eoooxGc/` 였으나, 사용자가 직접 준 본인 프로필 공유 링크로 교체함.)
 
 다른 항목(이름·직함·태그·전화·이메일·주소·지도 URL·QR에 담을 주소 `cardUrl`)도 같은 `CONFIG`에서 수정할 수 있습니다.
 
@@ -90,7 +90,7 @@ bash deploy.sh
 - **서비스 워커**: `sw.js` — 명함의 정적 자산 전체를 프리캐시해서 **비행기 모드에서도 명함과 QR 모달이 바로 열립니다.**
   - 페이지(HTML)는 온라인이면 네트워크 최신본을 받고, 오프라인이면 캐시본을 보여 줍니다.
   - 그 밖의 자산은 캐시 우선으로 즉시 열고 뒤에서 최신본으로 갱신합니다.
-  - **명함을 수정해 배포할 때는 `sw.js` 맨 위의 `CACHE_VERSION`을 올려 주면** 기기들이 새 버전으로 자동 갱신됩니다.
+  - **명함을 수정해 배포할 때는 `sw.js` 맨 위의 `CACHE_VERSION`을 올려 주면** 기기들이 새 버전으로 자동 갱신됩니다. (현재 `v1.1.1-20261222`)
 - **설치 버튼**: Android Chrome에서 설치 가능해지면 상단 바 오른쪽(QR 버튼 왼쪽)에 작은 설치 아이콘이 나타납니다. 누르면 한 번에 홈 화면에 추가됩니다. (설치 안내가 뜨지 않는 브라우저에서는 보이지 않습니다.)
 - **갤럭시에서 홈 화면에 추가하는 방법**
   - 크롬: 주소창 오른쪽 `⋮` → **홈 화면에 추가** → **설치**
