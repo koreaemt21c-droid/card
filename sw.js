@@ -3,7 +3,7 @@
    - 명함의 정적 자산을 프리캐시해서 비행기 모드에서도 명함·QR 모달이 바로 열림
    - 파일을 수정해서 배포할 때는 아래 CACHE_VERSION을 올려 주면 자동 갱신됨
    ================================================================== */
-const CACHE_VERSION = 'v1.1.2-20261222';
+const CACHE_VERSION = 'v1.1.3-20261226';
 const CACHE_NAME = 'myeongjae-card-' + CACHE_VERSION;
 
 const PRECACHE = [

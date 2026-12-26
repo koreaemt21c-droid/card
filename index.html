@@ -195,10 +195,10 @@ button.chip:active{background:rgba(255,255,255,.28)}
 .wallet{display:none;min-height:100vh;background:#171719;color:#fff;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .wallet-on.tab-wallet .wallet{display:block}
 .wallet-on.tab-wallet .topbar,
-.wallet-on.tab-wallet main,
-.wallet-on.tab-wallet .bottombar{display:none}
-.wallet-on .bottombar{bottom:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:14px}
-.wallet-on.tab-card .spacer{height:272px}
+.wallet-on.tab-wallet main{display:none}
+/* 본인 앱(설치 앱·?wallet=1)에서는 공개용 '연락처 저장' 하단 버튼을 숨긴다 (공개 링크에는 그대로 표시) */
+.wallet-on .bottombar{display:none}
+.wallet-on.tab-card .spacer{height:120px}
 
 .tabbar{display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:55;background:#fff;border-top:1px solid #e7e7ea;padding-bottom:env(safe-area-inset-bottom,0px)}
 .wallet-on .tabbar{display:flex}
@@ -1456,7 +1456,9 @@ const CONFIG = {
   const standaloneApp = isStandalone || window.navigator.standalone === true;
   if (standaloneApp || walletByUrl) {
     document.body.classList.add('wallet-on');
-    setWalletTab(walletByUrl ? 'wallet' : 'card');
+    /* 시작 시에는 ?wallet=1 이나 실행 시점과 관계없이 항상 첫 번째 탭(내 명함)을 기본으로 연다.
+       (명함첩 탭은 사용자가 하단 탭을 눌러 전환할 때만 연다) */
+    setWalletTab('card');
   } else {
     document.body.classList.add('tab-card');
   }
